@@ -87,4 +87,4 @@ WHERE venue_code = 'V-TEMP';
 INSERT INTO ticket_bookings
     (booking_id, session_code, ticket_category, ticket_price, tickets_booked)
 VALUES
-    (101, 'SESS-A1', 'Test', -100.00, 1);
+    (101, 'SESS-A1', 'Invalid Price Test', -100.00, 1);

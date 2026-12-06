@@ -50,7 +50,7 @@ organizers(<u>organizer_id</u>, organizer_name, organizer_email [UNIQUE])
 venues(<u>venue_code</u>, venue_name, venue_city, venue_capacity)
 events(<u>event_id</u>, organizer_id [FK], event_title)
 sessions(<u>booking_id</u>, <u>session_code</u>, booking_date, event_id [FK], venue_code [FK])
-ticket_bookings(<u>booking_id</u>, <u>session_code</u>, ticket_category, ticket_price, tickets_booked)
+ticket_bookings(<u>booking_id</u>, <u>session_code</u>, <u>ticket_category</u>, ticket_price, tickets_booked)
 speakers(<u>speaker_id</u>, speaker_name [UNIQUE])
 session_speakers(<u>booking_id</u>, <u>session_code</u>, <u>speaker_id</u> [FK])
 ```
@@ -103,6 +103,17 @@ CREATE TABLE sessions (
   PRIMARY KEY (booking_id, session_code),
   FOREIGN KEY (event_id) REFERENCES events(event_id),
   FOREIGN KEY (venue_code) REFERENCES venues(venue_code)
+);
+
+CREATE TABLE ticket_bookings (
+  booking_id INT NOT NULL,
+  session_code VARCHAR(20) NOT NULL,
+  ticket_category VARCHAR(50) NOT NULL,
+  ticket_price DECIMAL(8,2) NOT NULL CHECK (ticket_price >= 0),
+  tickets_booked INT NOT NULL DEFAULT 1 CHECK (tickets_booked > 0),
+  PRIMARY KEY (booking_id, session_code, ticket_category),
+  FOREIGN KEY (booking_id, session_code)
+    REFERENCES sessions(booking_id, session_code)
 );
 
 CREATE TABLE session_speakers (
@@ -212,7 +223,7 @@ The `WHERE venue_code = 'V-TEMP'` query returns no rows.
   ```sql
 INSERT INTO ticket_bookings
   (booking_id, session_code, ticket_category, ticket_price, tickets_booked)
-VALUES (101, 'SESS-A1', 'Test', -100.00, 1);
+VALUES (101, 'SESS-A1', 'Invalid Price Test', -100.00, 1);
   ```
 - **MySQL Error Message Received:**
   ```
@@ -243,8 +254,8 @@ ORDER BY ticket_price DESC;
 ```
 **Output:**
 ```
-Likely rows: V-METRO VIP, V-METRO Standard, V-BAY Standard,
-and V-PARK VIP/Standard after the 10% price update.
+V-METRO | SESS-A1 | Quezon City | Standard | 550.00
+V-METRO | SESS-A2 | Quezon City | VIP      | 1320.00
 ```
 
 ### Query 2: Scalar String & Date Functions

@@ -1,6 +1,13 @@
-DROP DATABASE IF EXISTS eventhub_midterm;
-CREATE DATABASE eventhub_midterm;
+-- Run after eventhub_seed.sql; this preserves event_booking_flat for migration.
 USE eventhub_midterm;
+
+DROP TABLE IF EXISTS session_speakers;
+DROP TABLE IF EXISTS ticket_bookings;
+DROP TABLE IF EXISTS speakers;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS venues;
+DROP TABLE IF EXISTS organizers;
 
 CREATE TABLE organizers (
     organizer_id INT PRIMARY KEY,
@@ -40,7 +47,7 @@ CREATE TABLE ticket_bookings (
     ticket_category VARCHAR(50) NOT NULL,
     ticket_price DECIMAL(8,2) NOT NULL CHECK (ticket_price >= 0),
     tickets_booked INT NOT NULL DEFAULT 1 CHECK (tickets_booked > 0),
-    PRIMARY KEY (booking_id, session_code),
+    PRIMARY KEY (booking_id, session_code, ticket_category),
     FOREIGN KEY (booking_id, session_code)
         REFERENCES sessions(booking_id, session_code)
 );

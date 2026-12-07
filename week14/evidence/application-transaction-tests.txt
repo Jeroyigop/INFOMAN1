@@ -1,0 +1,27 @@
+Week 14 automated application evidence
+
+Command:
+  .\mvnw.cmd test
+
+Run from:
+  C:\Users\User\WEBDEV2
+
+Test classes:
+  PetRestApiIntegrationTests
+  Week14CrudAndTransactionIntegrationTests
+
+The integration tests use isolated H2 databases, not the live MySQL database.
+They exercise the application endpoints and assert that:
+  - owner create/list/detail/update/delete persist and return expected statuses;
+  - invalid owner fields return 400, duplicate email returns 409, missing IDs return 404;
+  - owners with visit history remain present after a 409 delete conflict;
+  - a successful intake persists its pet, owner, and visit together;
+  - a duplicate owner email after the pet insert returns 409 and leaves no intake pet or visit;
+  - the Week 14 form page is served.
+
+Final verification:
+  PetRestApiIntegrationTests: 6 tests, 0 failures, 0 errors, 0 skipped
+  Week14CrudAndTransactionIntegrationTests: 5 tests, 0 failures, 0 errors, 0 skipped
+  Total: 11 tests, 0 failures, 0 errors, 0 skipped
+  Maven result: BUILD SUCCESS
+  Verification date: 2026-12-07

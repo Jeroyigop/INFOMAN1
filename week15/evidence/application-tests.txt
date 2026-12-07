@@ -1,0 +1,19 @@
+Week 15 application regression check
+
+Command:
+  .\mvnw.cmd test
+
+Run from:
+  C:\Users\User\WEBDEV2
+
+Observed:
+  PetRestApiIntegrationTests: 6 tests, 0 failures, 0 errors, 0 skipped
+  Week14CrudAndTransactionIntegrationTests: 5 tests, 0 failures, 0 errors, 0 skipped
+  Total: 11 tests, 0 failures, 0 errors, 0 skipped
+  Maven result: BUILD SUCCESS
+
+Scope note:
+  The tests use isolated H2 databases. They confirm application behavior but do not
+  prove that MySQL accepted capstone_app or that database grants/denials work.
+  Complete and record the restricted-account checks in capture-record.md on the
+  authorized local MySQL server.

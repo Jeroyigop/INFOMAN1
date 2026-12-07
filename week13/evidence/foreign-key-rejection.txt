@@ -1,0 +1,7 @@
+﻿Environment: MySQL 8.0.46 on 127.0.0.1:3307, database week13
+Input script: evidence/reject-invalid-foreign-key.sql
+Expected: database rejection (1452)
+Exit code: 1 (expected for rejected input)
+
+ERROR 1452 (23000) at line 4 in file: 'C:\Users\User\INFOMAN1\week13\evidence\reject-invalid-foreign-key.sql': Cannot add or update a child row: a foreign key constraint fails (`week13`.`vet_visit`, CONSTRAINT `fk_vet_visit_pet` FOREIGN KEY (`pet_id`) REFERENCES `pet` (`id`))
+

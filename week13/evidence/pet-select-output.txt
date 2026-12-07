@@ -1,0 +1,13 @@
+﻿Environment: MySQL 8.0.46 on 127.0.0.1:3307, database week13
+Command: mysql --no-defaults --host=127.0.0.1 --port=3307 --user=root --table --execute='source C:/Users/User/INFOMAN1/week13/evidence/application-read-select.sql'
+Exit code: 0
+
++----+------------------+--------+---------+--------------------+
+| id | microchip_number | name   | species | breed              |
++----+------------------+--------+---------+--------------------+
+|  1 | W13-CHIP-001     | Clover | Rabbit  | Holland Lop        |
+|  2 | W13-CHIP-002     | Milo   | Cat     | Domestic Shorthair |
+|  3 | W13-CHIP-003     | Scout  | Dog     | Beagle             |
+|  4 | W13-CHIP-004     | Poppy  | Rabbit  | Lionhead           |
++----+------------------+--------+---------+--------------------+
+

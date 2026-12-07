@@ -1,0 +1,7 @@
+﻿Environment: MySQL 8.0.46 on 127.0.0.1:3307, database week13
+Input script: evidence/reject-duplicate-microchip.sql
+Expected: database rejection (1062)
+Exit code: 1 (expected for rejected input)
+
+ERROR 1062 (23000) at line 4 in file: 'C:\Users\User\INFOMAN1\week13\evidence\reject-duplicate-microchip.sql': Duplicate entry 'W13-CHIP-001' for key 'pet.uq_pet_microchip'
+

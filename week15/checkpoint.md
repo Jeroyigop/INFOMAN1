@@ -4,7 +4,7 @@
 
 - F1 schema, seed, and original view are in [Week 13](../week13/schema.sql), [seed](../week13/seed.sql), and [views](../week13/views.sql).
 - F2 transaction lab and application behavior are in [Week 14](../week14/transactions.sql) and the existing Pet Clinic app.
-- The application repository is `C:\Users\User\WEBDEV2`, branch `week11`; the Spring Boot root is `pom.xml`. The app source is not copied into INFOMAN1. The Week 14 app changes remain in the WEBDEV2 worktree.
+- The application repository is `C:\Users\User\WEBDEV2`; the Spring Boot root is `pom.xml`. The app source is not copied into INFOMAN1.
 - INFOMAN1 deliverables are in `week15/` on `main`.
 - Run the F2 setup once first to provision the disposable `week14_lab` database. Then run [report-view.sql](report-view.sql) as the authorized schema maintainer, followed by a locally substituted copy of [access_control.sql](access_control.sql).
 
@@ -33,10 +33,10 @@ The Maven regression suite passed 11 tests using isolated H2 databases; see [app
 | Operation | Expected | Actual evidence |
 |---|---|---|
 | Runtime app CRUD as `capstone_app` | Allowed; persisted records verify in MySQL | User reports the app is working; persisted CRUD evidence remains to be captured. |
-| Runtime CREATE TABLE probe | Denied | Denied with MySQL error 1142; see [runtime DDL evidence](runtime-ddl-denied.png). |
-| Report SELECT from approved view | Allowed | Returned 4 rows; see [report read evidence](report-view-read-allowed.png). |
-| Report base-table read/write | Denied | SELECT and UPDATE denied with MySQL error 1142; see [read denial](report-base-table-read-denied.png) and [write denial](report-base-table-update-denied.png). |
-| Revoke view SELECT, reconnect, read view | Denied | SELECT denied with MySQL error 1142; see [revoked-view evidence](report-view-revoked-denied.png). |
-| Restore only view SELECT, reconnect, read view | Allowed | Returned 4 rows after the grant was restored; see [restored-view evidence](report-view-restored.png). |
+| Runtime CREATE TABLE probe | Denied | Denied with MySQL error 1142; see [runtime DDL evidence](evidence/runtime-ddl-denied.png). |
+| Report SELECT from approved view | Allowed | Returned 4 rows; see [report read evidence](evidence/report-view-read-allowed.png). |
+| Report base-table read/write | Denied | SELECT and UPDATE denied with MySQL error 1142; see [read denial](evidence/report-base-table-read-denied.png) and [write denial](evidence/report-base-table-update-denied.png). |
+| Revoke view SELECT, reconnect, read view | Denied | SELECT denied with MySQL error 1142; see [revoked-view evidence](evidence/report-view-revoked-denied.png). |
+| Restore only view SELECT, reconnect, read view | Allowed | Returned 4 rows after the grant was restored; see [restored-view evidence](evidence/report-view-restored.png). |
 
 `access_control.sql` contains no real credentials and does not drop existing accounts. Replace the placeholders only in a local copy outside Git. Do not commit the substituted file or include passwords in screenshots.
